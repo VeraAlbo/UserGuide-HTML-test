@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VirtualBox Setup Guide</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      background-color: #f8f9fa;
+      color: #333;
+    }
+    header {
+      background-color: #1a1a1a;
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 32px;
+    }
+    header p {
+      font-size: 18px;
+      margin-top: 10px;
+    }
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 30px 20px;
+      background-color: white;
+    }
+    .accordion {
+      border-bottom: 1px solid #ccc;
+      margin-bottom: 10px;
+    }
+    .accordion button {
+      background-color: #f0f0f0;
+      color: #1a1a1a;
+      cursor: pointer;
+      padding: 20px;
+      width: 100%;
+      border: none;
+      text-align: left;
+      font-size: 20px;
+      font-weight: bold;
+    }
+    .accordion button:hover {
+      background-color: #e0e0e0;
+    }
+    .panel {
+      display: none;
+      padding: 20px;
+      background-color: #fff;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    img {
+      max-width: 100%;
+      margin: 15px 0;
+      border-radius: 5px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background-color: #f0f0f0;
+    }
+    footer {
+      text-align: center;
+      padding: 30px;
+      font-size: 0.9em;
+      color: #666;
+      background-color: #1a1a1a;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🖥️ VirtualBox Setup Guide</h1>
+  <p>Install and manage virtual machines with confidence</p>
+</header>
+
+<main>
+
+  <div class="accordion">
+    <button onclick="togglePanel(this)">📘 Introduction</button>
+    <div class="panel">
+      <p>VirtualBox is a powerful open-source virtualization tool that allows you to run multiple operating systems simultaneously on a single physical computer. This guide helps you install VirtualBox and manage virtual machines.</p>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/d/dc/VirtualBox_2024.png">
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button onclick="togglePanel(this)">🛠️ Prerequisites</button>
+    <div class="panel">
+      <h3>Software Requirements</h3>
+      <ul>
+        <li>Administrative privileges</li>
+        <li>ISO file of the OS</li>
+        <li>Virtualization enabled</li>
+      </ul>
+      <h3>Hardware Requirements</h3>
+      <ul>
+        <li>8 GB RAM minimum</li>
+        <li>Processor with virtualization support</li>
+        <li>At least 4 cores</li>
+        <li>20 GB free storage</li>
+      </ul>
+      <p>For Virtualization enable process follow the steps in the images. Please this is a reference only you need to check with your Motherboard vendor for exact process.</p>
+      <img src="https://www.bleepstatic.com/tutorials/enable-virtualization-in-bios/bios-start.jpg">
+      <img src="https://www.bleepstatic.com/tutorials/enable-virtualization-in-bios/bios-main-advanced-screen.jpg">
+      <img src="https://www.bleepstatic.com/tutorials/enable-virtualization-in-bios/bios-advanced.jpg">
+      <img src="https://www.bleepstatic.com/tutorials/enable-virtualization-in-bios/bios-enable-virtualization.jpg">
+      <img src="https://www.bleepstatic.com/tutorials/enable-virtualization-in-bios/bios-save-and-exit.jpg">
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button onclick="togglePanel(this)">📥 Step-by-Step Installation</button>
+    <div class="panel">
+      <h3>Step 1: Download and Install VirtualBox</h3>
+      <ul>
+        <li>Visit <a href="https://www.virtualbox.org" target="_blank">virtualbox.org</a></li>
+        <li>Download the version for your OS</li>
+        <li>Run the installer and follow instructions</li>
+      </ul>
+      <img src="https://media.geeksforgeeks.org/wp-content/uploads/20200123114440/VirtualBox-Windows-Installation-01.png">
+
+      <h3>Step 2: Create a New Virtual Machine</h3>
+      <ul>
+        <li>Open VirtualBox and click <strong>New</strong></li>
+        <li>Enter name, OS type/version</li>
+        <li>Allocate RAM (2048 MB or more)</li>
+        <li>Create a virtual hard disk (VDI, dynamic, 20 GB)</li>
+      </ul>
+      <img src="https://docs.oracle.com/en/virtualization/virtualbox/6.0/user/images/create-vm-1.png">
+
+      <h3>Step 3: Configure the Virtual Machine</h3>
+      <ul>
+        <li>Click <strong>Settings</strong></li>
+        <li>Adjust boot order, enable EFI</li>
+        <li>Increase video memory</li>
+        <li>Mount ISO under Storage</li>
+      </ul>
+      <img src="https://www.nakivo.com/blog/wp-content/uploads/2019/07/VirtualBox-Network-Settings-for-Adapter-1.webp">
+
+      <h3>Step 4: Install the Operating System</h3>
+      <ul>
+        <li>Click <strong>Start</strong> to boot</li>
+        <li>Follow OS installation steps</li>
+        <li>Eject ISO after install</li>
+      </ul>
+
+      <h3>Step 5: Post-Installation Tasks</h3>
+      <ul>
+        <li>Install Guest Additions via <em>Devices > Insert Guest Additions CD</em></li>
+        <li>Run installer inside VM</li>
+        <li>Enable clipboard and shared folders</li>
+        <li>Take snapshots</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button onclick="togglePanel(this)">📌 Tips and Best Practices</button>
+    <div class="panel">
+      <ul>
+        <li>Allocate resources based on host capacity</li>
+        <li>Use snapshots before major changes</li>
+        <li>Keep VirtualBox updated</li>
+        <li>Backup VM files regularly</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button onclick="togglePanel(this)">🧾 Troubleshooting</button>
+    <div class="panel">
+      <table>
+        <tr><th>Issue</th><th>Solution</th></tr>
+        <tr><td>VM won’t start</td><td>Check BIOS virtualization settings</td></tr>
+        <tr><td>ISO not booting</td><td>Verify ISO integrity or try another image</td></tr>
+        <tr><td>Poor performance</td><td>Increase RAM or enable 2D/3D acceleration</td></tr>
+        <tr><td>USB not detected</td><td>Install Extension Pack and enable USB controller</td></tr>
+      </table>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <p>Created by Josue Andoni Sanchez Paredes | Last updated: November 2025</p>
+</footer>
+
+<script>
+  function togglePanel(button) {
+    const panel = button.nextElementSibling;
+    panel.style.display = panel.style.display === "block" ? "none" : "block";
+  }
+</script>
+
+</body>
+</html>
